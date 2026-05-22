@@ -95,4 +95,27 @@ public class TextProcessingExercises {
         // TODO: implement
         return null;
     }
+
+    /**
+     * Problem 6: Replace Whole Words
+     *
+     * Given a list of lines, a target word, and a replacement word, replace
+     * every whole-word occurrence of the target with the replacement.
+     *
+     * Rules:
+     *  - Matching is case-insensitive: "cat", "Cat", and "CAT" all match target "cat".
+     *  - The replacement string is inserted exactly as given (casing is NOT preserved).
+     *  - Substrings inside other words must NOT be replaced. E.g. with target "cat",
+     *    "cats" and "concatenate" must remain unchanged.
+     *  - Lines that contain no match must be returned unchanged.
+     *  - The order of lines must be preserved.
+     *
+     * Input:  lines = ["The cat sat on a mat", "concatenate cats", "CAT and cat"]
+     *         target = "cat", replacement = "dog"
+     * Output: ["The dog sat on a mat", "concatenate cats", "dog and dog"]
+     */
+    public List<String> replaceWholeWord(List<String> lines, String target, String replacement) {
+        // TODO: implement
+        return null;
+    }
 }

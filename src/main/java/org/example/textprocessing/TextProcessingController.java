@@ -1,24 +1,22 @@
 package org.example.textprocessing;
 
-import org.example.fileprocessing.FileProcessingService;
-import org.example.textprocessing.dto.TextSearchResponse;
+import org.example.textprocessing.dto.TextReplacementResponse;
 
 import java.util.List;
 
 public class TextProcessingController {
+    private final TextProcessingService textProcessingService;
     private final FileProcessingService fileProcessingService;
 
-    TextProcessingController(FileProcessingService fileProcessingService) {
+    public TextProcessingController(TextProcessingService textProcessingService, FileProcessingService fileProcessingService) {
+        this.textProcessingService = textProcessingService;
         this.fileProcessingService = fileProcessingService;
     }
 
-    public TextSearchResponse textSearch(String filePath, String searchTerm) {
+    public TextReplacementResponse textReplacement(String filePath, String targetText, String replacementText) {
         List<String> fileContent = fileProcessingService.getLines(filePath);
-        System.out.println(fileProcessingService.searchTerm(searchTerm, fileContent));
-        return null;
-    }
-
-    public static void main() {
-        new TextProcessingController(new FileProcessingService()).textSearch("pom.xml", "25");
+        List<String> editedText = textProcessingService.replaceText(targetText, replacementText, fileContent);
+        fileProcessingService.writeLines(filePath + "(edited)", editedText);
+        return new TextReplacementResponse(editedText);
     }
 }

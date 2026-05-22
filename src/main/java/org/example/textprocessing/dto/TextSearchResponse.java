@@ -1,4 +1,4 @@
 package org.example.textprocessing.dto;
 
-public record TextSearchResponse() {
+public record TextSearchResponse(String text) {
 }
