@@ -1,26 +1,32 @@
 package org.example.fileprocessing;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
 
 public class FileProcessingService {
-    public List<String> getLines(String path) {
-        Path filePath = Path.of(path);
+    public List<String> getLines(String sourcePath) {
+        Path filePath = Path.of(sourcePath);
         try (BufferedReader reader = Files.newBufferedReader(filePath);
              Stream<String> lines = reader.lines();) {
             return lines.map(String::trim).toList();
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to read file: " + path, e);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read file: " + sourcePath, e);
         }
     }
 
-    public String searchTerm(String term, List<String> lines) {
-        return lines.stream()
-                .filter(line -> line.toLowerCase().contains(term.toLowerCase()))
-                .findAny()
-                .orElseThrow(() -> new RuntimeException("%s not found".formatted(term)));
+    public void writeLines(String destPath, List<String> linesOfText) {
+        try (BufferedWriter writer = Files.newBufferedWriter(Path.of(destPath))) {
+            for (String line : linesOfText) {
+                writer.write(line);
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to write file: " + destPath, e);
+        }
     }
 }
