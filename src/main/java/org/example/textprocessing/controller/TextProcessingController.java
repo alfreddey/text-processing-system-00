@@ -1,6 +1,8 @@
-package org.example.textprocessing;
+package org.example.textprocessing.controller;
 
 import org.example.textprocessing.dto.TextReplacementResponse;
+import org.example.textprocessing.service.FileProcessingService;
+import org.example.textprocessing.service.TextProcessingService;
 
 import java.util.List;
 

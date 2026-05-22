@@ -1,4 +1,4 @@
-package org.example.textprocessing;
+package org.example.textprocessing.service;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
