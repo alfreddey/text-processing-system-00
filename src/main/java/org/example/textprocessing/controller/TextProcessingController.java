@@ -1,5 +1,6 @@
 package org.example.textprocessing.controller;
 
+import org.example.textprocessing.dto.TextMatchResponse;
 import org.example.textprocessing.dto.TextReplacementResponse;
 import org.example.textprocessing.service.FileProcessingService;
 import org.example.textprocessing.service.TextProcessingService;
@@ -20,5 +21,9 @@ public class TextProcessingController {
         List<String> editedText = textProcessingService.replaceText(targetText, replacementText, fileContent);
         fileProcessingService.writeLines(filePath + "(edited)", editedText);
         return new TextReplacementResponse(editedText);
+    }
+
+    public TextMatchResponse textMatchResponse(String filePath, String targetText) {
+        return null;
     }
 }
