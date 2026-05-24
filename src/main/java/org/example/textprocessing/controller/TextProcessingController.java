@@ -19,7 +19,9 @@ public class TextProcessingController {
     public TextReplacementResponse textReplacement(String filePath, String targetText, String replacementText) {
         List<String> fileContent = fileProcessingService.getLines(filePath);
         List<String> editedText = textProcessingService.replaceText(targetText, replacementText, fileContent);
-        fileProcessingService.writeLines(filePath + "(edited)", editedText);
+        int dot = filePath.lastIndexOf('.');
+        String editedPath = filePath.substring(0, dot) + "-(edited)" + filePath.substring(dot);
+        fileProcessingService.writeLines(editedPath, editedText);
         return new TextReplacementResponse(editedText);
     }
 
